@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hear & Match Game</title>
+  <link href="https://fonts.cdnfonts.com/css/open-dyslexic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎧 Hear & Match Game</h1>
+
+    <!-- LEVEL MENU -->
+    <div id="level-menu">
+      <p>Select your level:</p>
+      <button id="level1">Level 1: Alphabets</button>
+      <button id="level2">Level 2: Words</button>
+      <button id="level3">Level 3: Sentences</button>
+    </div>
+
+    <!-- GAME AREA -->
+    <div id="game-area" style="display:none;">
+      <p id="instruction"></p>
+      <div id="word-buttons" class="buttons"></div>
+      <div class="controls">
+        <button id="speak-btn">🔊 Repeat</button>
+        <p id="status">Focus: ✅ | Activity: ✅</p>
+        <p id="score">Score: 0</p>
+      </div>
+      <video id="camera" width="200" height="150" autoplay muted playsinline></video>
+    </div>
+  </div>
+
+  <!-- TensorFlow & FaceMesh -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+
+  <!-- Load our JS after page finishes loading -->
+  <script defer src="script.js"></script>
+</body>
+</html>
