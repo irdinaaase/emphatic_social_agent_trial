@@ -1,41 +1,192 @@
+@import url('https://fonts.cdnfonts.com/css/open-dyslexic');
+
+/* ===== General Layout ===== */
 body {
-  background-color: #282a36;
-  color: #f8f8f2;
-  font-family: "OpenDyslexic", Arial, sans-serif;
-  text-align: center;
-  padding: 40px;
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+  background: linear-gradient(160deg, #a1c4fd 0%, #c2e9fb 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: #2b2b2b;
+  overflow-y: auto; /* ✅ allow vertical scrolling */
+  overflow-x: hidden; /* still prevent sideways scroll */}
+
+/* ===== Floating Background Animation ===== */
+@keyframes floatCloud {
+  0% { transform: translateX(-200px); opacity: 0.8; }
+  100% { transform: translateX(120vw); opacity: 1; }
 }
 
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  box-shadow:
+    40px 20px 0 0 rgba(255, 255, 255, 0.9),
+    80px 25px 0 0 rgba(255, 255, 255, 0.9),
+    60px 40px 0 0 rgba(255, 255, 255, 0.9);
+  animation: floatCloud 18s linear infinite;
+  z-index: 0;
+}
+
+/* ===== Game Container ===== */
 .game-container {
-  background: #44475a;
-  padding: 20px;
+  position: relative;
+  z-index: 1;
+  background: #ffffffcc;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  padding: 40px;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Headings ===== */
+h1 {
+  font-size: 2.6em;
+  margin-bottom: 10px;
+  color: #005bea;
+  text-shadow: 2px 2px #fff;
+}
+
+@keyframes titleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+p {
+  font-size: 1.3em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ===== Level Menu ===== */
+#level-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#level-menu p {
+  font-weight: bold;
+  color: #333;
+}
+
+#level-menu button {
+  background: linear-gradient(to bottom right, #ffb347, #ffcc33);
+  color: #2b2b2b;
+  border: none;
   border-radius: 20px;
-  width: 60%;
-  margin: auto;
-  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  padding: 15px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#level-menu button:hover {
+  background: linear-gradient(to bottom right, #f7971e, #ffd200);
+  transform: scale(1.08);
+}
+
+/* ===== Game Area ===== */
+#game-area {
+  display: none;
+  margin-top: 20px;
 }
 
 .buttons {
-  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
 }
 
 button {
-  background-color: #50fa7b;
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+  background-color: #a1c4fd;
+  color: #2b2b2b;
   border: none;
-  padding: 15px 25px;
-  margin: 10px;
-  font-size: 22px;
-  border-radius: 12px;
+  border-radius: 15px;
+  padding: 12px 22px;
+  font-size: 1.2em;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s;
+  min-width: 90px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }
 
 button:hover {
-  background-color: #8be9fd;
+  background-color: #c2e9fb;
+  transform: translateY(-4px);
+}
+
+/* ===== Control Section ===== */
+.controls {
+  margin-top: 25px;
+}
+
+#speak-btn {
+  background: linear-gradient(to right, #6dd5ed, #2193b0);
+  color: white;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 20px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+#speak-btn:hover {
+  background: linear-gradient(to right, #2193b0, #6dd5ed);
+  transform: scale(1.1);
+}
+
+/* ===== Status, Score & Camera ===== */
+#status, #score {
+  font-size: 1.1em;
+  margin-top: 12px;
+  color: #222;
 }
 
 #camera {
-  border-radius: 10px;
-  margin-top: 10px;
-  opacity: 0.6;
+  margin-top: 25px;
+  border-radius: 15px;
+  border: 3px solid #009ffd;
+  opacity: 0.9;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Accessibility Focus Ring ===== */
+button:focus {
+  outline: 3px solid #ffcc33;
+  outline-offset: 3px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .game-container {
+    width: 95%;
+    padding: 25px;
+  }
+
+  button {
+    font-size: 1em;
+    padding: 10px 18px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
 }
